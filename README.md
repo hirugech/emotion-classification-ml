@@ -27,7 +27,7 @@ The dataset used in this project contains 166 observations and 19 HRV features.
 
 The original analysis used an 80/20 train-test split, with 132 training observations and 34 test observations.
 
-## Results
+## Original internship results
 
 | Model | Accuracy | Weighted precision | Weighted recall | Weighted F1 |
 |---|---:|---:|---:|---:|
@@ -47,13 +47,24 @@ The dataset is relatively small, and the original evaluation is based on a singl
 
 Outlier treatment, standardisation and feature selection were performed before splitting the dataset. This may have introduced data leakage and affected the reported performance.
 
-A future evaluation should fit preprocessing and feature selection using training data only. It should also separate observations by participant to evaluate performance on unseen individuals.
+## Follow-up evaluation (January 2027)
+
+The [follow-up notebook](notebooks/popane_followup_evaluation.ipynb) revisits the original analysis using preprocessing and feature selection fitted only on training data. It retains the original results for comparison and adds a majority-class baseline.
+
+| Model | Original accuracy | Revised row-level accuracy |
+|---|---:|---:|
+| Logistic Regression | 70.59% | 52.94% |
+| Linear SVM | 64.71% | 58.82% |
+| Random Forest | 52.94% | 41.18% |
+| Majority baseline | — | 55.88% |
+
+The follow-up also tests five-fold cross-validation with inferred adjacent baseline/experimental pairs. Mean accuracy ranged from 44.52% to 48.27%, below the 50% majority baseline. The CSV has no participant identifiers, so the pairing is unverified and these results are exploratory rather than a confirmed participant-independent evaluation.
 
 ## How to run
 
 Clone the repository and install the dependencies listed in `requirements.txt`.
 
-Download the dataset following the instructions in [data/README.md](data/README.md), then open [emotion_classification_popane.ipynb](notebooks/emotion_classification_popane.ipynb) in Jupyter Notebook and run the cells in order.
+Download the dataset following the instructions in [data/README.md](data/README.md), then open the [original internship notebook](notebooks/emotion_classification_popane.ipynb) or the [follow-up evaluation notebook](notebooks/popane_followup_evaluation.ipynb) in Jupyter Notebook and run the cells in order.
 
 ## Reference
 
